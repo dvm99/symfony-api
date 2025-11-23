@@ -1,0 +1,30 @@
+services:
+    app:
+        image: sym-app
+        container_name: symfony-api
+        ports:
+            - "8080:80"
+        volumes:
+            - ./:/var/www/html
+        networks:
+            - mysql-net
+        environment:
+            APP_ENV: dev
+            DATABASE_URL: mysql://root:root@mysqldb:3306/db?serverVersion=8.0.32&charset=utf8mb4
+
+    mysqldb:
+        image: mysql:8.0
+        container_name: symfony-mysqldb
+        platform: linux/amd64
+        networks:
+            - mysql-net
+        environment:
+            - MYSQL_ROOT_PASSWORD=root
+            - MYSQL_DATABASE=db
+            - MYSQL_PASSWORD=root
+
+volumes:
+    db-data:
+
+networks:
+    mysql-net:
